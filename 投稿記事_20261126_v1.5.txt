@@ -1,0 +1,184 @@
+題名：Claude CodeとMCPで、オンプレ＋マルチクラウド（OCI／AWS）のネットワークLABを自宅に作った話
+
+【URLの貼り方（投稿前に削除）】
+本文中の「REPO_URL」をすべて、GitHub リポジトリの URL（例：https://github.com/<ユーザー名>/<リポジトリ名>）に置換してください。
+貼る場所は次の6か所です：冒頭の note／1章の末尾／3章の資材一覧／4-3（構成図）／4-4（フェイルオーバー試験）／7章 おわりに。
+フェイルオーバー試験のフォルダ名の括弧は、リンクが壊れないように %28 %29 にしてあります。
+
+本文：
+
+:::note info
+**この記事でわかること**
+- CML（オンプレ役）と OCI／AWS を IPsec VPN＋BGP でつないだ LAB を、Claude Code と MCP サーバーで自宅に作る方法
+- 作った LAB で試したこと（OCI → AWS → オンプレのフェイルオーバー試験）
+- お金をかけたところ・かけなかったところと、ハマったポイント
+- 設定（コンフィグ・Terraform）を AI に読ませて、構成図や仕様書を自動で更新する考え方
+
+**使った資材（Terraform・ルーターのコンフィグ・試験の記録・構成図）は GitHub で公開しています。**
+👉 REPO_URL
+:::
+
+# 1. 対象者と背景
+- 設計書だけではイメージがわかず、実際に触って理解したいインフラ／クラウドのエンジニア
+- 仕事では時間や統制の制約で自由に検証できず、自分で LAB を作ろうとしてコストや難しさで挫折した人
+
+筆者も何度も挫折しましたが、Claude Code と MCP サーバーを使うことで、オンプレと複数クラウドをまとめた LAB を短期間で作れました。同じ悩みを持つ方の参考になればと思い、投稿します。
+
+この記事で使ったコードと資料は、すべて GitHub に置いています（REPO_URL）。
+
+# 2. 使ったものと費用（2026/11 時点）
+
+| 分類 | 使ったもの | 費用 |
+|---|---|---|
+| オンプレ役 | Cisco Modeling Labs（CML）Free 2.10.1（VMware Workstation 上） | 無料（同時に動かせるノードは5台まで。今回は4台） |
+| クラウド | OCI 東京（DRG、Site-to-Site VPN、Always Free の VM） | 無料 |
+| クラウド | AWS シドニー（VGW、Site-to-Site VPN、EC2 t3.micro） | VPN 接続だけ有料（約 0.05 USD/時間）。使わないときは削除 |
+| AI エージェント | Claude Code（Claude Pro） | 月額 20 USD |
+| IaC・管理 | Terraform、Git／GitHub、OCI CLI、VS Code | 無料 |
+| MCP サーバー | AWS MCP Server、cml-mcp（CML 2.9 以降が必要）、draw.io MCP | 無料 |
+| 作業端末 | Windows 11 ＋ **WSL1** | — |
+
+:::note alert
+**WSL2 ではなく WSL1 を使っています。** WSL2 を有効にすると Hyper-V が動き、VMware 上の CML が必要とする入れ子の仮想化が使えず、CML が起動しませんでした。
+:::
+
+CML のインストール手順は、[Cisco 公式のインストールガイド](https://developer.cisco.com/docs/modeling-labs/cml-installation-guide/) と [CML Free の概要](https://developer.cisco.com/docs/modeling-labs/cml-free/) を参照してください。MCP サーバーは [cml-mcp（GitHub）](https://github.com/xorrkaz/cml-mcp) を使いました。
+
+# 3. 全体構成
+
+CML 内のルーター R2 を「自宅の拠点ルーター」に見立て、OCI と AWS に IPsec VPN を2本ずつ張り、BGP で経路を交換します。AWS と OCI の間も、R2 を経由して通信できます。
+
+※構成図は Claude Code と MCP（draw.io、CML）で自動生成しました。
+![vpn-architecture_qiita_v3.drawio.png](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4536499/ab68dcba-8a62-4577-beed-e8953f4a1081.png)
+
+| セグメント | 用途 |
+|---|---|
+| `192.168.1.0/24` ／ `192.168.2.0/24` | オンプレのサーバー LAN（ubuntu1）／クライアント LAN（desktop1） |
+| `10.10.0.0/16` | OCI の VCN（サーバー `10.10.1.10`） |
+| `10.20.0.0/16` | AWS の VPC（サーバー `10.20.1.10`） |
+| `169.254.20.0/29` ／ `169.254.30.0/29` | OCI／AWS とのトンネルの内側 |
+
+**GitHub の資材一覧**（REPO_URL）
+
+| フォルダ・ファイル | 内容 |
+|---|---|
+| `Multi-Cloud_VPN-Lab_oci` | OCI の Terraform（VCN、DRG、IPsec、DRG の NAT、R2 用コンフィグの生成） |
+| `Multi-Cloud_VPN-Lab_aws` | AWS の Terraform（VPC、VGW、Site-to-Site VPN、EC2）とコンソールでの手順書 |
+| `Multi-Cloud_VPN-Lab_cml` | CML のラボ定義（YAML）と R1／R2 のコンフィグ |
+| `フェイルオーバー試験(計画_手順_結果)` | 試験の計画書・実施内容・結果報告 |
+| `LABネットワーク仕様書v1.00.md` | アドレス設計、構築結果、運用メモをまとめた仕様書 |
+| `vpn-architecture_qiita_v3.drawio`（.png） | 上の構成図 |
+
+:::note warn
+事前共有キー、グローバル IP、トンネルのエンドポイント、アカウント ID などは `<HOME_PUBLIC_IP>` のような記号に置き換えています。使うときは、自分の環境の値（Terraform の出力）に読み替えてください。
+:::
+
+# 4. 構築の流れ
+
+## 4-1. CML でオンプレを作る
+R1・R2（IOL-XE）、ubuntu1、desktop1 を配置し、R1 と R2 を eBGP でつなぎました。ラボ定義は GitHub の `Multi-Cloud_VPN-Lab_cml` から CML にインポートできます。
+
+![cml構成イメージ.png](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4536499/8a5dd82a-0d2c-4984-8724-ee71dd94a465.png)
+
+## 4-2. OCI と AWS を Terraform で作る
+- OCI は Resource Manager、AWS は手元の Terraform で適用しました
+- トンネルのエンドポイントや事前共有キーは構築するまで決まらないので、**Terraform の output で R2 用のコンフィグを丸ごと生成**し、それを R2 に投入しました
+- AWS の VPN 接続は有料なので、変数 `vpn_enabled` ひとつでオン／オフできるようにしました
+
+```hcl
+# terraform.tfvars
+vpn_enabled = false  # true にして apply すると、VPN 接続だけを作り直す（約4〜5分）
+```
+
+## 4-3. 自動切り替えのシナリオ
+desktop1 は常に `192.168.1.10`（業務サーバーの IP）にアクセスします。R2 が IP SLA でクラウドのサーバーを監視し、優先度の高い順に行き先を選びます。宛先の変換は、OCI では DRG の NAT、AWS では R2 の NAT で行います。
+
+| 優先度 | `192.168.1.10` の行き先 | 使われる条件 |
+|---|---|---|
+| 1 | OCI の業務サーバー | OCI のサーバーが応答している |
+| 2 | AWS の業務サーバー | OCI が応答せず、AWS が応答している |
+| 3 | オンプレの業務サーバー | どちらも応答しない |
+
+構成図は draw.io の MCP で Claude Code に描かせました。インプットは、CML の各機器のコンフィグ、Terraform のコード、OCI CLI と AWS MCP で確認した実際の値です（構成図のファイル：REPO_URL/blob/main/vpn-architecture_qiita_v3.drawio）。
+
+## 4-4. フェイルオーバー試験
+desktop1 から 0.2 秒間隔で ping を送り続けたまま、R2 のトンネルを1本ずつ止めて切り替え時間を測りました。試験の実施と文書化は、Claude Code が CML の MCP 経由で行いました。
+
+| 切り替え | 所要時間 | 届かなかった ping |
+|---|---|---|
+| OCI → AWS | 1秒未満 | 0 |
+| AWS トンネル1 → トンネル2 | 届かない時間 約1秒 | 5 |
+| AWS → オンプレ | 約0.2秒 | 1 |
+| オンプレ → AWS（復旧） | 約86秒 | 0 |
+| AWS → OCI（復旧） | 約64秒 | 0 |
+
+- 約10分で 3,173 回送り、届かなかったのは 6 回だけでした
+- トンネルが落ちると経路がすぐ消えるので、監視を待たずに一瞬で切り替わります
+- 戻るときは「60秒続けて応答したら戻す」設定なので1分以上かかりますが、そのあいだも次の順位で通信は続きます
+
+計画書・実施内容・結果報告の全文：REPO_URL/tree/main/フェイルオーバー試験%28計画_手順_結果%29
+
+:::note info
+**大事なポイント：設定をコードにして、維持管理資料を AI に更新させる**
+ネットワーク機器のコンフィグと Terraform のコードを「設定の正本」にしています。設定を変えるたびにこれを Claude Code に読み込ませると、変更点を比較して、構成図や仕様書を自動で更新してくれます。
+セキュリティや監査の都合で、AI から OCI や AWS の情報を直接取得できない現場もあるため、あえて IaC のコードを正本にしています。資料を手で直す工数がなくなり、資料と実際の設定のずれも防げます。
+:::
+
+## 4-5. Claude Code との役割分担
+| 自分がやったこと | Claude Code に任せたこと |
+|---|---|
+| 何を検証するかを決める、CML でのノードの配置と配線 | アドレス設計の案、ドキュメントの作成・更新 |
+| 課金に関わる判断、事前共有キーの入力 | Terraform の作成と適用、R2 のコンフィグの生成・投入 |
+| 設定変更や再起動の承認、実機での最終確認 | エラーの切り分け、フェイルオーバー試験と報告書の作成 |
+
+# 5. ハマったポイント
+
+## 5-1. AWS の無料プランでは Site-to-Site VPN を作れなかった
+無料プランでは使えるリージョンがシドニーに固定され、VPN 関連のリソースは SCP（組織のポリシー）で拒否されました。IAM をいくら足しても SCP の拒否は上書きできません。**有料プランにアップグレードすると VPN は作れるようになりましたが、シドニー以外のリージョンは引き続き拒否されました。** ラボ用途なので、遅延（約180ms）を許容してシドニーに構築しました。
+
+エラーの `explicit deny in a service control policy` と `explicit deny in an identity-based policy` を読み分けると、原因が IAM か組織・プランかを切り分けられます。
+
+## 5-2. OCI のトンネル内側アドレスには使えない範囲がある
+`169.254.10.0/29` を指定すると `Invalid IP Address. This link local address range is not supported by Oracle.` で失敗しました。OCI では `169.254.10.0`〜`169.254.19.255` などが使えないので、`169.254.20.0/29` に変更しました。
+
+## 5-3. R2 は何段もの NAT の内側にいる
+CML・VMware・建物側の NAT を通るため、CPE（カスタマーゲートウェイ）には一番外側のグローバル IP を登録し、R2 はその IP を IKE ID として名乗り、NAT-T で R2 から接続を始める構成にしました。
+
+## 5-4. IOL-XE では、R2 を経由する通信がトンネルで破棄された
+R2 自身の通信は通るのに、経由する通信だけが破棄されました（`show ip cef switching statistics` の `RP LES adjacency fixup` が増加）。LAN 側と Tunnel1〜4 に `no ip route-cache` を入れて解決しましたが、**再起動するとトンネルの設定だけが消えた**ため、起動90秒後に入れ直す EEM アプレットを追加しました（全文は `Multi-Cloud_VPN-Lab_cml/configs/R2.cfg`）。
+
+```text
+event manager applet TUNNEL-NO-ROUTE-CACHE authorization bypass
+ event timer cron cron-entry "@reboot" maxrun 150
+ action 010 wait 90
+ action 020 cli command "enable"
+ action 030 cli command "configure terminal"
+ action 040 cli command "interface Tunnel1"
+ action 041 cli command "no ip route-cache"
+ ! Tunnel2〜4 も同じ
+ action 080 cli command "end"
+```
+
+## 5-5. 既存の NAT と、あとから追加する NAT が干渉する
+出口のインターフェースを限定しない NAT を入れると、desktop1 のインターネット向け通信まで変換されてしまいます。どちらの NAT も route-map で「どこから出るときに変換するか」を指定して解決しました。**Terraform が生成したコンフィグは実機の今の設定を知らないので、投入前に突き合わせることが大事です。** 今回は Claude Code が MCP 経由で R2 の設定を読み、投入前に気づいてくれました。
+
+## 5-6. そのほか
+- **CML 上の IOL で `reload` は使わない**：iol-runner が panic して止まりました。再起動は CML の画面で Stop → Start（Wipe は設定が消えるので選ばない）
+- **OCI の Always Free VM が固まることがある**：SSH が応答しなくなり、CLI で再起動して回復。その間、R2 は自動で AWS に切り替えていました
+- **構成図のアイコンは先に用意する**：Cisco・AWS・OCI の公式アイコンを draw.io に追加してから指示すると、各社のスタイルで描いてくれます
+- **秘密情報を公開しない**：Terraform の state には事前共有キーが平文で入ります。`.gitignore` で除外し、公開する資材は値を伏せてください
+
+# 6. 次の一歩
+- CML 上でジッターやパケットロスを発生させ、切り替えの挙動を検証する
+
+![jitter_loss.png](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/4536499/0bdfda53-e9ec-4867-a779-6eb3c7eca5c3.png)
+
+- 監視を ping から L4／L7（ロードバランサーなど）に変えてみる
+- CML を有料版にしてノードを増やし、BGP・OSPF・EIGRP の混在や EVPN VXLAN を検証する
+- この NW の上にアプリケーションや DB を載せ、OCI ⇔ AWS 間の DB 同期を試す
+
+# 7. おわりに
+- 自宅で LAB を作るなら、ぜひ AI と MCP サーバーを使い倒してみてください。状態確認やエラーの切り分けを AI が直接できるので、やり取りの往復が大きく減ります
+- AI で作った環境は AI で維持管理できる、という考えで、構成図や仕様書の更新も任せています
+- ただし、課金や権限の判断、設定変更の承認、実機での最終確認は自分で行います
+- この記事と GitHub の資材（REPO_URL）が、ハイブリッドマルチクラウドの LAB 構築の第一歩になれば嬉しいです

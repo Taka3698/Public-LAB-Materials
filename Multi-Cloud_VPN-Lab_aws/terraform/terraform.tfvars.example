@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars and fill in. Only home_public_ip is required.
+home_public_ip = "203.0.113.10" # your home global IP (example value); re-check before apply
+
+# Optional overrides
+# aws_profile         = "default"
+# ssh_public_key_path = "~/.ssh/id_ed25519.pub"
+# r2_wan_interface    = "Ethernet0/3"
+# r2_wan_gateway      = "192.168.220.2"     # gateway of the new ext-conn's network
+# server_enabled      = true

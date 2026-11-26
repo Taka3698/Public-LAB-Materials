@@ -1,0 +1,7 @@
+# State contains the IPsec pre-shared keys — never commit it.
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+crash.log

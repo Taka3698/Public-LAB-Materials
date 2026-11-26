@@ -1,0 +1,16 @@
+# Terraform state contains the IPsec pre-shared keys — never commit it.
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
+
+# Real variable values (OCIDs, public IP, keys)
+*.tfvars
+!*.tfvars.example
+
+# Build artifact for Resource Manager upload
+*.zip
+
+# Keys, just in case
+*.pem
+id_*

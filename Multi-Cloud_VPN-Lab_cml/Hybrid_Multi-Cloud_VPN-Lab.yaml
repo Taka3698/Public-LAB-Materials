@@ -1,0 +1,668 @@
+annotations:
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E9E'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      To OCI(IPSEC-VPN接続)
+      ※DRGでNAT中
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 480.0
+    y1: -40.0
+    z_index: 3
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E9E'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      R1 (AS65001)
+      Lo0: 1.1.1.1/32
+      e0/0: 10.0.12.1/30
+      e0/1: 192.168.1.1/24
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 280.0
+    y1: -320.0
+    z_index: 3
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E9E'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      R2 (AS65002)
+      Lo0: 2.2.2.2/32
+      E0/0: 10.0.12.2/30
+      E0/1: 192.168.2.1/24
+      E0/2: 192.168.255.222 (DHCP)
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -80.0
+    y1: 40.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E9E'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      【現行システム基盤@オンプレミス】
+      業務サーバ@オンプレミス
+      サーバ実IP:192.168.1.10
+      サブネット:192.168.1.0/24
+      GW: 192.168.1.1
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 760.0
+    y1: -280.0
+    z_index: 3
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E9E'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      desktop1
+      eth0: 192.168.2.100/24
+      OCI向け(NATIP:172.16.2.100)
+      AWS向け(NATIP:172.17.2.100)
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -380.0
+    y1: 50.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#B85C00'
+    rotation: 0
+    text_bold: true
+    text_content: 10.0.12.0/30
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 200.0
+    y1: -120.0
+    z_index: 1
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#B85C00'
+    rotation: 0
+    text_bold: true
+    text_content: 192.168.1.0/24
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 520.0
+    y1: -200.0
+    z_index: 3
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#B85C00'
+    rotation: 0
+    text_bold: true
+    text_content: 192.168.2.0/24
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -185.0
+    y1: -25.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#B85C00'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      Tu1: 169.254.20.2/30 (IPsec)
+      Tu2: 169.254.20.6/30 (IPsec)
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 200.0
+    y1: -40.0
+    z_index: 2
+  - border_color: '#8B8888'
+    border_radius: 0
+    border_style: 4,2
+    color: '#FFFFFFFF'
+    rotation: 0
+    thickness: 3
+    type: rectangle
+    x1: 440.0
+    y1: -320.0
+    x2: 640.0
+    y2: 200.0
+    z_index: 1
+  - border_color: '#F70303'
+    border_radius: 0
+    border_style: 4,2
+    color: '#FFFFFFFF'
+    rotation: 0
+    thickness: 3
+    type: rectangle
+    x1: 440.0
+    y1: -80.0
+    x2: 640.0
+    y2: 200.0
+    z_index: 1
+  - border_color: '#0217F8'
+    border_radius: 0
+    border_style: 4,2
+    color: '#FFFFFFFF'
+    rotation: 0
+    thickness: 3
+    type: rectangle
+    x1: 440.0
+    y1: 160.0
+    x2: 640.0
+    y2: 200.0
+    z_index: 1
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#7A7979'
+    rotation: 0
+    text_bold: true
+    text_content: 【現行システム基盤(オンプレミス環境)】
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 440.0
+    y1: -320.0
+    z_index: 4
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#F10C27'
+    rotation: 0
+    text_bold: true
+    text_content: 【次期システム基盤(OCI(Public Region)環境)】
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 440.0
+    y1: -80.0
+    z_index: 4
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#0229F0'
+    rotation: 0
+    text_bold: true
+    text_content: 【次期システム基盤(AWS(Public Region)環境)】
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 440.0
+    y1: 160.0
+    z_index: 4
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E9E'
+    rotation: 0
+    text_bold: false
+    text_content: To AWS(IPSEC-VPN接続)
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 480.0
+    y1: 200.0
+    z_index: 3
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E9E'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      【次期システム基盤@OCI】
+      業務サーバ@OCI
+      サーバ実IP:10.10.1.10(NATIP:192.168.1.10)
+      VCN:10.10.0.0/16
+      サブネット:10.10.1.0/24
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 760.0
+    y1: -40.0
+    z_index: 3
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E9E'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      【次期システム基盤@AWS】
+      業務サーバ@AWS
+      サーバ実IP:10.20.1.10(NATIP:192.168.1.10)
+      VPC:10.20.0.0/16
+      サブネット:10.20.1.0/24
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 760.0
+    y1: 200.0
+    z_index: 3
+  - border_color: '#080808'
+    border_radius: 0
+    border_style: 4,2
+    color: '#FFFFFF'
+    rotation: 0
+    thickness: 3
+    type: rectangle
+    x1: -400.0
+    y1: -80.0
+    x2: 560.0
+    y2: 240.0
+    z_index: 1
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#070707'
+    rotation: 0
+    text_bold: true
+    text_content: ユーザ拠点
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -400.0
+    y1: -80.0
+    z_index: 4
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R1
+          !
+          no ip domain lookup
+          !
+          interface Loopback0
+           ip address 1.1.1.1 255.255.255.255
+          !
+          interface Ethernet0/0
+           description to R2
+           ip address 10.0.12.1 255.255.255.252
+           no shutdown
+          !
+          interface Ethernet0/1
+           description to ubuntu1
+           ip address 192.168.1.1 255.255.255.0
+           no shutdown
+          !
+          router bgp 65001
+           bgp router-id 1.1.1.1
+           bgp log-neighbor-changes
+           neighbor 10.0.12.2 remote-as 65002
+           address-family ipv4
+            network 1.1.1.1 mask 255.255.255.255
+            network 192.168.1.0 mask 255.255.255.0
+            neighbor 10.0.12.2 activate
+           exit-address-family
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: R1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 440
+    y: -200
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R2
+          !
+          no ip domain lookup
+          !
+          interface Loopback0
+           ip address 2.2.2.2 255.255.255.255
+          !
+          interface Ethernet0/0
+           description to R1
+           ip address 10.0.12.2 255.255.255.252
+           no shutdown
+          !
+          interface Ethernet0/1
+           description to ubuntu2
+           ip address 192.168.2.1 255.255.255.0
+           no shutdown
+          !
+          router bgp 65002
+           bgp router-id 2.2.2.2
+           bgp log-neighbor-changes
+           neighbor 10.0.12.1 remote-as 65001
+           address-family ipv4
+            network 2.2.2.2 mask 255.255.255.255
+            network 192.168.2.0 mask 255.255.255.0
+            neighbor 10.0.12.1 activate
+           exit-address-family
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: R2
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 80
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: ubuntu1
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: CHANGE_ME  # set your own password before import
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/netplan/60-lab.yaml
+              permissions: '0600'
+              content: |
+                network:
+                  version: 2
+                  ethernets:
+                    lab0:
+                      match:
+                        name: "en*"
+                      dhcp4: false
+                      addresses: [192.168.1.10/24]
+                      routes:
+                        - to: default
+                          via: 192.168.1.1
+          runcmd:
+            - rm -f /etc/netplan/50-cloud-init.yaml
+            - netplan apply
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: ubuntu1
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 720
+    y: -200
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration: []
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: desktop1
+    node_definition: desktop
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -320
+    y: 0
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: default
+        content: NAT
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: ext-conn2
+    node_definition: external_connector
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 440
+    y: 0
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: default
+        content: System Bridge
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: ext-conn3
+    node_definition: external_connector
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 440
+    y: 240
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: R1-Ethernet0/0<->R2-Ethernet0/0
+  - id: l1
+    n1: n0
+    n2: n2
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: R1-Ethernet0/1<->ubuntu1-ens2
+  - id: l2
+    n1: n1
+    n2: n4
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: R2-Ethernet0/2<->ext-conn2-port
+  - id: l3
+    n1: n1
+    n2: n3
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: R2-Ethernet0/1<->desktop1-eth0
+  - id: l4
+    n1: n1
+    n2: n5
+    i1: i4
+    i2: i0
+    conditioning: {}
+    label: R2-Ethernet0/3<->ext-conn3-port
+lab:
+  description: 'eBGP: R1(AS65001) - R2(AS65002), each with an Ubuntu host LAN'
+  notes: |-
+    R1 e0/0 10.0.12.1/30 <-> R2 e0/0 10.0.12.2/30
+    R1 e0/1 192.168.1.1/24 - ubuntu1 192.168.1.10
+    R2 e0/1 192.168.2.1/24 - ubuntu2 192.168.2.10
+    Loopback0: R1 1.1.1.1/32, R2 2.2.2.2/32
+    Ubuntu login: cisco / (password set in ubuntu1 user-data)
+  title: Hybrid_Multi-Cloud_VPN-Lab
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1

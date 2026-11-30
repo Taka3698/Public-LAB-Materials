@@ -2,9 +2,10 @@
 
 作成日: 2026-11-22
 
-`terraform/` のコードと同じ構成を、マネジメントコンソールで手で作る手順です。値はすべて Terraform の初期値（`variables.tf`）に合わせています。
+`terraform/` のコードと同じ構成を、マネジメントコンソールで手で作る手順です。Terraform が使える環境であれば以下参照は不要です。
+値はすべて Terraform の初期値（`variables.tf`）に合わせています。
 
-- アカウントで Terraform が使えないため（Organizations の SCP で EC2/SSM の API が拒否される）、手で作るための手順です。
+- Terraform が使えない場合、手動で作るための手順です。
 - 手で作ったリソースは Terraform の state に入りません。あとで Terraform に戻す場合は、手で作ったものを先に削除するか、`terraform import` で取り込んでください。
 - コンソールの表示名は、時期によって少し変わることがあります。
 

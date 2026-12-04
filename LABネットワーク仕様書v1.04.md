@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| 版 | v1.00 |
+| 版 | v1.04 |
 | 作成日 | 2026-11-24（旧版 `network-segments.md` をもとに作成） |
 | 対象 | Hybrid_Multi-Cloud_VPN-Lab（CML） |
 | 関連文書 | `フェイルオーバー試験(計画_手順_結果)/`（フェイルオーバー試験の計画・実施内容・結果） |
@@ -18,8 +18,7 @@
 | 2026-11-24 | v1.01 | AWS と OCI の間の通信が R2 で捨てられていたため、R2 の Tunnel1〜4 に `no ip route-cache` を追加（`write memory` 済み）。AWS と OCI の間の ping を双方向で確認。OCI のサーバーが固まった件（再起動で回復）を追記 |
 | 2026-11-24 | v1.02 | AWS の VPN 接続を OFF にした（`vpn_enabled = false`）。R2 を再起動すると Tunnel1〜4 の `no ip route-cache` が反映されない件を追記。対策として EEM アプレットを追加 |
 | 2026-11-30 | v1.03 | 公開用に、AWS の構築結果に記載していたリソース ID（VPC・サブネット・インターネットゲートウェイ・ルートテーブル・セキュリティグループ）を `xxxxxxxx` に置き換え |
-
-> ファイル名は v1.00 のままです。版はこの変更履歴で管理します。
+| 2026-12-04 | v1.04 | AWSのリージョンをシドニーにした理由に関して、記述内容に誤りがあったので記載を修正。そのほかの運用メモ項目に修正内容を追記。内容の変更の版数更新に伴い、ファイル名のVersion数もそれに合わせて変更する運用へ変更 |
 
 > **公開用のマスクについて**：グローバル IP は `<HOME_PUBLIC_IP>` などの記号に、AWS のリソース ID は `vpc-xxxxxxxx` などに置き換えています（実際の値ではありません）。プライベート IP（`10.x.x.x`、`172.16〜17.x.x`、`192.168.x.x`、`169.254.x.x`）は、実際に使っている値です。
 
@@ -186,8 +185,6 @@ event manager applet TUNNEL-NO-ROUTE-CACHE authorization bypass
 ## AWS（ap-southeast-2 シドニー、2026-11-24 構築）
 Terraformは `Multi-Cloud_VPN-Lab_aws/terraform` です。AWS CLIの認証情報（WSLの `~/.aws`、IAMユーザー `terraform-lab`）を使って、ローカルで適用します。stateはローカルの `terraform.tfstate` にあります（事前共有鍵を含むので、コミットしないでください）。
 
-**シドニーにした理由:** AWSアカウント（Blank Canvas）は無料プランで作ったため、有料プランにアップグレードしたあとも、組織のSCPで **ap-southeast-2 以外のリージョンが拒否されます**。アップグレードで解除されたのは、Site-to-Site VPNの禁止だけでした。東京（ap-northeast-1）を使うには、AWSサポートへの問い合わせか、別のアカウントが必要です。
-
 | セグメント | 用途 |
 |---|---|
 | `10.20.0.0/16` | VPC |
@@ -298,7 +295,7 @@ ip nat inside source route-map AWS-NAT pool AWS-SNAT
 ### そのほかの運用メモ
 - **自宅のグローバルIPが変わったとき:** `home_public_ip`（AWSとOCIの両方のTerraform）、R2の `identity local address`（`AWS-PROF` と `OCI-PROF`）、AWSのSSHの許可を直す必要があります。カスタマーゲートウェイは作り直しになります。
 - **EC2へのSSH:** Windowsからは `ssh -i $env:USERPROFILE\.ssh\id_ed25519 ec2-user@<AWS_SERVER_PUBLIC_IP>` で接続します。WSLから `/mnt/c/...` の秘密鍵を使うと、権限が `0777` に見えて拒否されるので、`~/.ssh` にコピーして `chmod 600` してから使ってください。
-- **AWSコンソール:** 既定のリージョンをシドニーにしています。AWSコンソールで東京を選ぶと、SCPに拒否されてリソースを作れません。
+- **AWSコンソール:** 本LABでは無料アカウント作成した際にアサインされたシドニーリージョンをそのまま利用しています。pingのTTLは180～200msecと若干長いですが、正系(利用優先度を最も高く設計)のOCIで日本の東京リージョンを利用しているため、検証も兼ねてそのまま日本以外のリージョンを利用することにしました。（2026-12-4 に記載変更）
 - **R2の設定を変えたら** `write memory` で保存してください（2026-11-24 時点で保存済み）。
 - **CMLのMCPで操作するとき:** `send_cli_command` は60秒で打ち切られます。待ち時間を入れるときは、55秒未満にしてください。
 
